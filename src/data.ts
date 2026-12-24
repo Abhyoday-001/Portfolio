@@ -1,5 +1,10 @@
 export const projects = [
   {
+    id: 'ayuflow', title: 'AyuFlow', category: 'Full Stack', description: '',
+    image: '', tech: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'pgvector', 'Gemini API'],
+    timeline: '', links: { github: '#', external: '#' }
+  },
+  {
     id: 'fixfox',
     title: 'FixFox – Autonomous Healing Platform',
     category: 'AI/Ops • Platform',
@@ -135,48 +140,12 @@ export const skills = [
 ];
 
 export const experience = [
-  {
-    role: 'Gen AI Engineer Intern',
-    company: 'Dstarix techno pvt ltd',
-    period: 'Present | India',
-    description: 'Developing and optimizing Generative AI solutions and contributing to advanced language model implementations.',
-    tech: ['Generative AI', 'LLMs', 'Python']
-  },
-  {
-    role: 'Software Test Engineer Intern',
-    company: 'Wizzybox Private Limited',
-    period: 'June 2026 – Present | India',
-    description: 'Ensuring software quality and reliability through comprehensive testing methodologies, bug tracking, and continuous integration processes.',
-    tech: ['Software Testing', 'Quality Assurance', 'Bug Tracking']
-  },
-  {
-    role: 'Google Gemini Student Ambassador',
-    company: 'Google Gemini',
-    period: 'May 2026 – Present | India',
-    description: 'Leading the Gemini AI student community, organizing technical workshops on Generative AI, and evangelizing Google\'s latest AI technologies and agentic workflows.',
-    tech: ['Gemini AI', 'Generative AI', 'Community Leadership', 'Public Speaking']
-  },
-  {
-    role: 'Tech Member',
-    company: 'The Cognito Club',
-    period: 'Jan 2026 – Present | India',
-    description: 'Leading technical initiatives and collaborative project development in a high-impact tech community.',
-    tech: ['Leadership', 'Tech Strategy', 'Software Architecture']
-  },
-  {
-    role: 'Mobile Application Developer Intern',
-    company: 'TAPnex',
-    period: '2025 – Dec 2025 | India',
-    description: 'Built a mobile app/website featuring role-based login, NFC payment integration, Firebase authentication, and UPI payments. Enhanced volunteer workflows and streamlined operations.',
-    tech: ['Flutter', 'Firebase', 'NFC', 'UPI Integration']
-  },
-  {
-    role: 'Campus Ambassador',
-    company: 'E-Cell, IIT Bombay',
-    period: '2024 – Dec 2025 | Remote',
-    description: 'Promoted E-Cell events and improved campus engagement and outreach. Led initiatives to bridge entrepreneurship and technology.',
-    tech: ['Event Management', 'Outreach', 'Leadership']
-  }
+  { role: 'Gen AI Engineer Intern', company: 'Dstarix Techno Pvt Ltd', period: 'Jul 2026 – Nov 2026', description: 'Building multi-agent AI systems and LLM-powered chatbots using LangChain, LangGraph, and RAG pipelines.', tech: [] },
+  { role: 'Software Engineer Intern', company: 'Biglyp', period: 'Jul 2026 – Aug 2026', description: '', tech: [] },
+  { role: 'Software Test Engineer Intern', company: 'Wizzybox Private Limited', period: 'Jun 2026 – Aug 2026', description: 'Designed and executed 50+ manual and automated test cases, improving test coverage by 40% across core application modules.\nIdentified and tracked 20+ defects using structured bug-reporting workflows, reducing regression failures by 30% in production releases.', tech: [] },
+  { role: 'Google Student Ambassador (Gemini)', company: 'Google', period: 'May 2026 – Jul 2026', description: 'Organized 3+ technical workshops on Gemini API and Google Cloud AI tools, driving 60% increase in student developer tool adoption on campus.', tech: [] },
+  { role: 'Mobile Application Developer Intern', company: 'TAPnex', period: 'Jul 2025 – Dec 2025', description: 'Built a cross-platform mobile app with role-based auth and NFC payment integration, reducing volunteer onboarding time by 50%.', tech: [] },
+  { role: 'Campus Ambassador', company: 'E-Cell IIT Bombay', period: 'Jun 2025 – Dec 2025', description: 'Promoted E-Cell programs to 200+ students, driving a 35% increase in campus participation for entrepreneurship events.', tech: [] }
 ];
 
 export const stats = [
@@ -226,6 +195,7 @@ export const certificates = [
 ];
 
 export const achievements = [
+  { id: 'prompt-wars-runner-up', title: 'Runner-up – Prompt Wars, by Google Developer Group and Hack2skill', org: 'Google Developer Group and Hack2skill', type: 'Runner-up' },
   {
     id: 'tagx-winner',
     title: 'Winner – TagX',
