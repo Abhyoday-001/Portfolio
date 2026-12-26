@@ -141,7 +141,7 @@ export const skills = [
 
 export const experience = [
   { role: 'Gen AI Engineer Intern', company: 'Dstarix Techno Pvt Ltd', period: 'Jul 2026 – Nov 2026', description: 'Building multi-agent AI systems and LLM-powered chatbots using LangChain, LangGraph, and RAG pipelines.', tech: [] },
-  { role: 'Software Engineer Intern', company: 'Biglyp', period: 'Jul 2026 – Aug 2026', description: '', tech: [] },
+  { role: 'Software Engineer Intern', company: 'Biglyp', period: 'Jul 2026 – Aug 2026', description: 'Worked across the frontend and backend (Next.js, Node.js, REST APIs, databases) of a fintech platform\nDesigned schemas with Drizzle ORM (SQLite / Cloudflare D1) for fee-dues and EMI financing in Biglyp Enroll\nBuilt backend API routes on Cloudflare Workers, following the existing route and migration conventions of the codebase', tech: [] },
   { role: 'Software Test Engineer Intern', company: 'Wizzybox Private Limited', period: 'Jun 2026 – Aug 2026', description: 'Designed and executed 50+ manual and automated test cases, improving test coverage by 40% across core application modules.\nIdentified and tracked 20+ defects using structured bug-reporting workflows, reducing regression failures by 30% in production releases.', tech: [] },
   { role: 'Google Student Ambassador (Gemini)', company: 'Google', period: 'May 2026 – Jul 2026', description: 'Organized 3+ technical workshops on Gemini API and Google Cloud AI tools, driving 60% increase in student developer tool adoption on campus.', tech: [] },
   { role: 'Mobile Application Developer Intern', company: 'TAPnex', period: 'Jul 2025 – Dec 2025', description: 'Built a cross-platform mobile app with role-based auth and NFC payment integration, reducing volunteer onboarding time by 50%.', tech: [] },
