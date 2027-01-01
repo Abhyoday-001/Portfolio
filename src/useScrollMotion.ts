@@ -5,7 +5,7 @@ import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const sceneTargets = '#home h1, .heading-letter, .heading-rule, .about-word, .skill-card, .project-card, .project-image img, .timeline-progress, .timeline-marker, .experience-item > .eyebrow, .experience-item > div, #awards .awards-layout > div:last-child .list-row, #contact .section-heading h2, #contact .contact-profiles a';
+const sceneTargets = '#home h1, .heading-letter, .heading-rule, .about-word, .skill-hex, .timeline-progress, .timeline-marker, .experience-item > .eyebrow, .experience-item > div, #awards .awards-layout > div:last-child .list-row, #contact .section-heading h2, #contact .contact-profiles a';
 
 function clearSceneStyles() {
   document.querySelectorAll<HTMLElement>(sceneTargets).forEach((element) => {
@@ -16,7 +16,7 @@ function clearSceneStyles() {
   });
 }
 
-export function useScrollMotion(enabled: boolean, skillCategory: string, projectCategory: string) {
+export function useScrollMotion(enabled: boolean) {
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.motion = enabled ? 'on' : 'off';
@@ -75,28 +75,22 @@ export function useScrollMotion(enabled: boolean, skillCategory: string, project
           });
         }
 
-        document.querySelectorAll<HTMLElement>('#skills .skill-card').forEach((card, index) => {
-          gsap.fromTo(card, { x: (index % 2 ? 1 : -1) * (mobile ? 18 : 52), opacity: 0.45 }, {
-            x: 0, opacity: 1, ease: 'none',
-            scrollTrigger: { trigger: card, start: 'top 92%', end: 'top 62%', scrub: 0.45 },
-          });
-        });
-
-        const cards = Array.from(document.querySelectorAll<HTMLElement>('#projects .project-card'));
-        const rowSize = mobile && window.innerWidth <= 620 ? 1 : 2;
-        for (let index = 0; index < cards.length; index += rowSize) {
-          const row = cards.slice(index, index + rowSize);
-          gsap.fromTo(row, { y: mobile ? 20 : 44, rotationX: mobile ? 0 : 8, opacity: 0.4 }, {
-            y: 0, rotationX: 0, opacity: 1, stagger: 0.04, ease: 'none',
-            scrollTrigger: { trigger: row[0], start: 'top 96%', end: 'top 56%', scrub: 0.45 },
-          });
-        }
-        cards.forEach((card) => {
-          const image = card.querySelector<HTMLElement>('.project-image img');
-          if (!image) return;
-          gsap.fromTo(image, { yPercent: mobile ? -2 : -4, scale: 1.08 }, {
-            yPercent: mobile ? 2 : 4, scale: 1.08, ease: 'none',
-            scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: 0.45 },
+        document.querySelectorAll<HTMLElement>('#skills .skill-cluster').forEach((cluster) => {
+          const cells = Array.from(cluster.querySelectorAll<HTMLElement>('.skill-hex'));
+          const comb = cluster.querySelector<HTMLElement>('.skill-comb');
+          if (!comb || !cells.length) return;
+          const centre = comb.getBoundingClientRect();
+          const centreX = centre.left + centre.width / 2;
+          const centreY = centre.top + centre.height / 2;
+          const ordered = cells.map((cell) => {
+            const rect = cell.getBoundingClientRect();
+            const x = rect.left + rect.width / 2 - centreX;
+            const y = rect.top + rect.height / 2 - centreY;
+            return { cell, x, y, distance: Math.hypot(x, y) };
+          }).sort((a, b) => a.distance - b.distance);
+          const timeline = gsap.timeline({ scrollTrigger: { trigger: cluster, start: 'top 85%', toggleActions: 'play none none none' } });
+          ordered.forEach(({ cell, x, y }, index) => {
+            timeline.fromTo(cell, { x: -x * 0.22, y: -y * 0.22, scale: 0.72, opacity: 0.15 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.65, ease: 'power2.out' }, index * 0.07);
           });
         });
 
@@ -156,5 +150,5 @@ export function useScrollMotion(enabled: boolean, skillCategory: string, project
       lenis.destroy();
       root.removeAttribute('data-scroll-active');
     };
-  }, [enabled, skillCategory, projectCategory]);
+  }, [enabled]);
 }
