@@ -32,7 +32,6 @@ function App() {
   const [projectCategory, setProjectCategory] = useState('Full Stack Development');
   const [form, setForm] = useState({ name: '', email: '', systemId: '', number: '', purpose: '' });
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
-  const [motionOn, setMotionOn] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   useEffect(() => {
@@ -42,7 +41,7 @@ function App() {
     return () => preference.removeEventListener('change', updatePreference);
   }, []);
 
-  const animate = motionOn && !reducedMotion;
+  const animate = !reducedMotion;
   useScrollMotion(animate);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -69,7 +68,7 @@ function App() {
       <section id="awards" className="content-section content-width"><Heading title="Awards &" emphasis="Certificates" /><div className="awards-layout"><div className="reveal"><h3 className="subheading">Certificates</h3>{certificates.map((item) => <article className="list-row" key={item.id}><div><h4>{item.title}</h4><p>{item.org} · {item.issuer}{item.date ? ` · ${item.date}` : ''}</p></div></article>)}</div><div className="reveal"><h3 className="subheading">Achievements</h3>{achievements.map((item) => <article className="list-row" key={item.id}><div><h4>{item.title}</h4>{item.id !== 'prompt-wars-runner-up' && <p>{item.org} · {item.type}</p>}</div></article>)}</div></div></section>
       <section id="contact" className="content-section contact-section content-width"><Heading title="Let's" emphasis="Connect" /><div className="contact-layout"><div className="contact-profiles reveal"><a href="https://www.linkedin.com/in/abhyoday-kumar-6aa715319/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><SocialIcon kind="linkedin" /></a><a href="https://github.com/Abhyoday-001" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><SocialIcon kind="github" /></a><a href="mailto:abhyodaysingh993@gmail.com" aria-label="Email"><SocialIcon kind="email" /></a></div><form className="contact-form reveal" onSubmit={submit}><div className="form-grid"><label>Identification [Name] *<input name="name" required placeholder="Enter your name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} /></label><label>Communication Port [Email] *<input type="email" name="email" required placeholder="name@domain.com" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} /></label><label>System ID [e.g. LinkedIn]<input name="systemId" placeholder="@username" value={form.systemId} onChange={e => setForm({ ...form, systemId: e.target.value })} /></label><label>Secure Frequency [Number]<input name="number" placeholder="+1 234 567 890" value={form.number} onChange={e => setForm({ ...form, number: e.target.value })} /></label></div><label>Message Payload<textarea name="purpose" rows={5} placeholder="Define project scope and intent..." value={form.purpose} onChange={e => setForm({ ...form, purpose: e.target.value })} /></label><button type="submit" disabled={status === 'sending'}>Transmit Payload <ArrowRight size={18} /></button><p role="status" aria-live="polite">{status === 'sending' ? 'Synchronizing...' : status === 'success' ? 'Nexus Link Established' : status === 'error' ? 'Connection Failed - Retry' : ''}</p></form></div></section>
     </main>
-    <footer className="footer content-width"><a className="brand" href="#home">Abhyoday <em>Kumar</em></a><p>© {new Date().getFullYear()} ABHYODAY_KUMAR. All rights reserved.</p><div><a href="https://www.linkedin.com/in/abhyoday-kumar-6aa715319/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><SocialIcon kind="linkedin" /></a><a href="https://github.com/Abhyoday-001" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><SocialIcon kind="github" /></a><a href="mailto:abhyodaysingh993@gmail.com" aria-label="Email"><SocialIcon kind="email" /></a></div></footer><button className="motion-toggle" type="button" onClick={() => setMotionOn((value) => !value)} aria-pressed={motionOn && !reducedMotion} disabled={reducedMotion}>Motion {motionOn && !reducedMotion ? 'on' : 'off'}</button><Analytics />
+    <footer className="footer content-width"><a className="brand" href="#home">Abhyoday <em>Kumar</em></a><p>© {new Date().getFullYear()} ABHYODAY_KUMAR. All rights reserved.</p><div><a href="https://www.linkedin.com/in/abhyoday-kumar-6aa715319/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><SocialIcon kind="linkedin" /></a><a href="https://github.com/Abhyoday-001" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><SocialIcon kind="github" /></a><a href="mailto:abhyodaysingh993@gmail.com" aria-label="Email"><SocialIcon kind="email" /></a></div></footer><Analytics />
   </div>;
 }
 export default App;
